@@ -6,7 +6,15 @@ The port to 5.0 is by **[Hazeofdream](https://github.com/Hazeofdream/UIFixes/tre
 
 - It builds without Fika. The download has **no Fika (co-op) settings sync**.
 - It also builds for the 5.0 beta of 9 December 2026.
-- The log says how many features could not start.
+- `~` closes the console again. "Block Keybinds While Typing" was catching it.
+- Dragging items no longer piles up white numbers on them.
+- The flea back button no longer shows a leftover "your level" label in Russian.
+- The sort button is left to Stash Management Helper when that mod is installed, so stacks aren't merged twice.
+- The log says how many features could not start, and why two items can't be swapped.
+
+Good to know: cases need **Alt** held while you drop them to swap, because the game puts one inside the other. The flea back button only counts searches like "Filter by item", not typing or browsing.
+
+Tested in my own game on SPT 5.0.0: stash, flea market and a raid on Shoreline. Report bugs under Issues here with your `BepInEx\LogOutput.log`, and check it for your Windows username first.
 
 > **SPT 5.0.0** (EFT 1.3.5.1.48982). Back up your profile (`SPT_Runtime\user\profiles`) before installing. This mod moves items in your stash.
 
