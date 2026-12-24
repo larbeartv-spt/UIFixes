@@ -465,10 +465,40 @@ public static class SwapPatches
             ref bool __result)
         {
             // Unsure if this runs when the prefix returns false, so only do anything if !force
-            if (!IsForceSwapPressed() && CanSwap(__instance, itemContext, targetItemContext, __instance._itemController, ref operation, __instance.ItemViews, false))
+            bool force = IsForceSwapPressed();
+            Error before = operation.Error;
+            bool allowed = __result;
+            if (!force && CanSwap(__instance, itemContext, targetItemContext, __instance._itemController, ref operation, __instance.ItemViews, false))
             {
                 __result = true;
             }
+
+            LogSwap(itemContext, targetItemContext, force, allowed, before, operation.Error, __result);
+        }
+
+        private static string LastLogged;
+        private static int TimesLogged;
+
+        // Says once for each pair of items why they can or can't be swapped
+        private static void LogSwap(DragItemContext itemContext, ItemContext targetItemContext, bool force, bool allowed, Error before, Error after, bool result)
+        {
+            Item item = itemContext?.Item, target = targetItemContext?.Item;
+            if (InHighlight || item == null || target == null || item == target || TimesLogged >= 100)
+            {
+                return;
+            }
+
+            string line = $"[diag] {item.ShortName.Localized()} onto {target.ShortName.Localized()}: {(result ? "yes" : "no")}, force key {force}, game says {(allowed ? "yes" : before?.GetType().Name ?? "no without a reason")}, " +
+                $"after the swap check {after?.GetType().Name ?? "no error"}, selected {MultiSelect.Count}+{MultiSelect.SecondaryCount}, blocked {BlockSwaps}, owners {item.Owner?.OwnerType}/{target.Owner?.OwnerType}, " +
+                $"from {(SourceContainer == null ? "nowhere" : SourceContainer.GetType().Name)}, in accept {InAcceptItem}/{CalledInAcceptItem}";
+            if (line == LastLogged)
+            {
+                return;
+            }
+
+            LastLogged = line;
+            TimesLogged++;
+            Plugin.Instance.Logger.LogInfo(line);
         }
 
         private static bool CanSwap(GridView gridView, DragItemContext itemContext, ItemContext targetItemContext, ItemController itemController, ref OperationResult operation, Il2CppSystem.Collections.Generic.Dictionary<string, ItemView> itemViews, bool prefix)
