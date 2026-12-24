@@ -193,15 +193,20 @@ public static class ReloadInPlacePatches
                 return true;
             }
 
-            itemAddress = controller.Inventory.Equipment.GetPrioritizedGridsForUnloadedObject(false)
-                .Select(grid => grid.FindLocationForItem(currentMagazine))
-                .Where(address => address != null)
-                .OrderByDescending(address => Settings.AlwaysSwapMags.Value && address.Equals(magAddress)) // Prioritize swapping if desired
-                .OrderBy(address => address.Grid.GridWidth * address.Grid.GridHeight)
-                .FirstOrDefault(); // BSG's version checks null again, but there's no nulls already. If there's no matches, the enumerable is empty
-
-            // Put the magazine back
-            operation.Value.RollBack();
+            try
+            {
+                itemAddress = controller.Inventory.Equipment.GetPrioritizedGridsForUnloadedObject(false)
+                    .Select(grid => grid.FindLocationForItem(currentMagazine))
+                    .Where(address => address != null)
+                    .OrderByDescending(address => Settings.AlwaysSwapMags.Value && address.Equals(magAddress)) // Prioritize swapping if desired
+                    .OrderBy(address => address.Grid.GridWidth * address.Grid.GridHeight)
+                    .FirstOrDefault(); // BSG's version checks null again, but there's no nulls already. If there's no matches, the enumerable is empty
+            }
+            finally
+            {
+                // Put the magazine back, whatever happened
+                operation.Value.RollBack();
+            }
 
             if (itemAddress == null)
             {

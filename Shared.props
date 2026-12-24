@@ -6,7 +6,7 @@
   <Import Project="Shared.props.user" Condition="Exists('$(MSBuildThisFileDirectory)Shared.props.user')" />
 
   <PropertyGroup>
-    <Version>7.0.0-spt5.4</Version>
+    <Version>7.0.0-spt5.5</Version>
     <SptDir Condition="'$(SptDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\SPT 5'))</SptDir>
     <BepInExCore>$(SptDir)\BepInEx\core</BepInExCore>
     <Interop>$(SptDir)\BepInEx\interop</Interop>

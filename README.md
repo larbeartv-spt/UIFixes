@@ -10,11 +10,12 @@ The port to 5.0 is by **[Hazeofdream](https://github.com/Hazeofdream/UIFixes/tre
 - Dragging items no longer piles up white numbers on them.
 - The flea back button no longer shows a leftover "your level" label in Russian.
 - The sort button is left to Stash Management Helper when that mod is installed, so stacks aren't merged twice.
+- If something goes wrong while the game looks for a spot for your old magazine during a reload, that magazine is put back.
 - The log says how many features could not start, and why two items can't be swapped.
 
 Good to know: cases need **Alt** held while you drop them to swap, because the game puts one inside the other. The flea back button only counts searches like "Filter by item", not typing or browsing.
 
-Tested in my own game on SPT 5.0.0: stash, flea market and a raid on Shoreline. Report bugs under Issues here with your `BepInEx\LogOutput.log`, and check it for your Windows username first.
+Tested in my own game on SPT 5.0.0: stash, flea market and raids on Shoreline and Customs. Report bugs under Issues here with your `BepInEx\LogOutput.log`, and check it for your Windows username first.
 
 > **SPT 5.0.0** (EFT 1.3.5.1.48982). Back up your profile (`SPT_Runtime\user\profiles`) before installing. This mod moves items in your stash.
 
