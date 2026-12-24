@@ -36,6 +36,12 @@ public static class TextboxPatches
                 return true;
             }
 
+            // The console has a textbox of its own, and this is the key that closes it again
+            if (__instance.Key == KeyCode.BackQuote)
+            {
+                return true;
+            }
+
             // This runs for every key on every frame
             int frame = Time.frameCount;
             if (CheckedFrame != frame)
