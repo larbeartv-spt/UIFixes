@@ -443,7 +443,14 @@ public static class InspectWindowStatsPatches
     // Need to unbox the id since it's of type Enum for some reason
     private static EItemAttributeId? GetId(this ItemAttribute attribute)
     {
-        return attribute.Id.TryUnbox(out EItemAttributeId id) ? id : null;
+        // TryUnbox is not in every SPT 5.0 build's Il2CppInterop, so check the type by hand
+        var id = attribute.Id;
+        if (id == null || Il2CppInterop.Runtime.IL2CPP.il2cpp_object_get_class(id.Pointer) != Il2CppInterop.Runtime.Il2CppClassPointerStore<EItemAttributeId>.NativeClassPtr)
+        {
+            return null;
+        }
+
+        return id.Unbox<EItemAttributeId>();
     }
 
     private static readonly Il2CppSystem.Func<EItemAttributeDisplayType> Compact = new Func<EItemAttributeDisplayType>(() => EItemAttributeDisplayType.Compact);

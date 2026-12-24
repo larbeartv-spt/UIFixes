@@ -1,3 +1,21 @@
+# UI Fixes: unofficial SPT 5.0 build
+
+An unofficial SPT 5.0 build of **[UI Fixes](https://github.com/tyfon7/UIFixes)** by **Tyfon**. All credit for the mod goes to them. They did not make or check this build, so please don't ask them for support.
+
+The port to 5.0 is by **[Hazeofdream](https://github.com/Hazeofdream/UIFixes/tree/5.0)**. This build adds small changes made with Claude, Anthropic's AI model:
+
+- It builds without Fika. The download has **no Fika (co-op) settings sync**.
+- It also works on the 5.0 beta of 9 December 2026.
+- The log says how many features could not start.
+
+> **SPT 5.0.0** (EFT 1.3.5.1.48982). Back up your profile (`SPT_Runtime\user\profiles`) before installing. This mod moves items in your stash.
+
+License: MIT, the same as the original. See `LICENSE`.
+
+The original description follows.
+
+---
+
 # UI Fixes
 
 Quality of life improvements and fixes for SPT

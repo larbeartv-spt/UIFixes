@@ -43,15 +43,23 @@
     <Reference Include="$(SptPlugins)\SPTushonka.Common.dll" Private="false" />
     <Reference Include="$(SptPlugins)\SPTushonka.Reflection.dll" Private="false" />
     <Reference Include="$(SptPlugins)\ConfigurationManager\ConfigurationManager.dll" Private="false" />
-    <Reference Include="$(FikaDir)\Fika.Core.dll" Private="false" />
+    <Reference Include="$(FikaDir)\Fika.Core.dll" Private="false" Condition="'$(HasFika)' == 'true'" />
     <!-- Game types inherit across many interop assemblies, so all of them are referenced. -->
     <Reference Include="$(Interop)\*.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="UIFixes.Net\UIFixes.Net.csproj" Private="false" OutputItemType="NetAssembly" />
+    <ProjectReference Include="UIFixes.Net\UIFixes.Net.csproj" Private="false" OutputItemType="NetAssembly" Condition="'$(HasFika)' == 'true'" />
     <!-- Not referenced, only built first so that its DLL can go into the zip. -->
     <ProjectReference Include="UIFixes.Server\UIFixes.Server.csproj" ReferenceOutputAssembly="false" OutputItemType="ServerAssembly" />
+  </ItemGroup>
+
+  <!-- Without Fika.Core.dll the mod is built without settings sync for Fika. -->
+  <PropertyGroup Condition="'$(HasFika)' == 'true'">
+    <DefineConstants>$(DefineConstants);FIKA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(HasFika)' != 'true'">
+    <Compile Remove="src\Fika\**" />
   </ItemGroup>
 
   <ItemGroup Condition="Exists('$(Il2CppAnalyzerDir)')">
@@ -60,7 +68,6 @@
 
   <Target Name="CheckSptDir" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(Interop)\Assembly-CSharp.dll')" Text="No interop assemblies under '$(SptDir)'. Pass -p:SptDir=&lt;SPT 5.0 folder&gt;, and start the game once so BepInEx generates them." />
-    <Error Condition="!Exists('$(FikaDir)\Fika.Core.dll')" Text="No Fika.Core.dll under '$(FikaDir)'. Pass -p:FikaDir=&lt;folder with Fika.Core.dll&gt;." />
   </Target>
 
   <!-- Constants from the MSBuild version, so [BepInPlugin] stays in sync -->

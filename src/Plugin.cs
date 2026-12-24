@@ -31,7 +31,11 @@ public class Plugin : BasePlugin
 
         if (FikaPresent())
         {
+#if FIKA
             Fika.Sync.Init();
+#else
+            Logger.LogWarning("Fika found, but this build has no settings sync for Fika");
+#endif
         }
 
         TryEnable(NetworkTransactionWatcher.Enable);
@@ -120,6 +124,7 @@ public class Plugin : BasePlugin
         TryEnable(ServicesPatches.Enable);
 
         ModulePatch.Summarise(PluginInfo.PLUGIN_NAME);
+        Logger.LogInfo($"[diag] {PluginInfo.PLUGIN_VERSION} loaded, {_failed} feature(s) could not start");
 
         IL2CPPChainloader.Instance.Finished += CheckForOldInterop;
     }
@@ -133,9 +138,12 @@ public class Plugin : BasePlugin
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex);
+            _failed++;
+            Logger.LogError($"[diag] A feature could not start ({enable.Method.DeclaringType?.Name}): {ex}");
         }
     }
+
+    private int _failed;
 
     public static bool InRaid()
     {

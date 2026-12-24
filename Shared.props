@@ -6,11 +6,15 @@
   <Import Project="Shared.props.user" Condition="Exists('$(MSBuildThisFileDirectory)Shared.props.user')" />
 
   <PropertyGroup>
-    <Version>7.0.0</Version>
+    <Version>7.0.0-spt5.1</Version>
     <SptDir Condition="'$(SptDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\SPT 5'))</SptDir>
     <BepInExCore>$(SptDir)\BepInEx\core</BepInExCore>
     <Interop>$(SptDir)\BepInEx\interop</Interop>
     <SptPlugins>$(SptDir)\BepInEx\plugins\sptushonka</SptPlugins>
     <FikaDir Condition="'$(FikaDir)' == ''">$(SptDir)\BepInEx\plugins\Fika</FikaDir>
+    <HasFika Condition="'$(HasFika)' == '' And Exists('$(FikaDir)\Fika.Core.dll')">true</HasFika>
+    <SptRuntime Condition="'$(SptRuntime)' == ''">$(SptDir)\SPT_Runtime</SptRuntime>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
   </PropertyGroup>
 </Project>
