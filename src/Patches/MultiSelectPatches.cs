@@ -582,11 +582,7 @@ public static class MultiSelectPatches
         [PatchPostfix]
         public static void Postfix(ItemView __instance)
         {
-            if (!MultiSelect.Active)
-            {
-                return;
-            }
-
+            // Also with nothing selected, to hide the count of an earlier drag
             MultiSelect.ShowDragCount(__instance.DraggedItemView);
         }
     }

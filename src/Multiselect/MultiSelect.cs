@@ -318,7 +318,22 @@ public class MultiSelect
 
     public static void ShowDragCount(DraggedItemView draggedItemView)
     {
-        if (draggedItemView != null && Count > 1)
+        if (draggedItemView == null)
+        {
+            return;
+        }
+
+        // The game reuses the dragged view, so the count from an earlier drag can still be on it
+        Transform existing = draggedItemView.transform.Find("MultiSelectText");
+        if (existing != null)
+        {
+            existing.gameObject.SetActive(Count > 1);
+            existing.SetAsLastSibling();
+            existing.GetComponent<TextMeshProUGUI>().text = Count.ToString();
+            return;
+        }
+
+        if (Count > 1)
         {
             GameObject textOverlay = new("MultiSelectText", new[] { Il2CppType.Of<RectTransform>(), Il2CppType.Of<TextMeshProUGUI>() });
             textOverlay.transform.SetParent(draggedItemView.transform, false);
