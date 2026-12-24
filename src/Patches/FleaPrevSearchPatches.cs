@@ -190,6 +190,8 @@ public static class FleaPrevSearchPatches
                 _button.Interactable = true;
             }
 
+            Plugin.Instance.Logger.LogInfo($"[diag] Flea history: {History.Count} searches, back button {(_button.Interactable ? "on" : "off")}");
+
             // Basic sanity to keep this from growing out of control
             if (History.Count > 50)
             {
@@ -297,6 +299,9 @@ public static class FleaPrevSearchPatches
                 var clone = UnityEngine.Object.Instantiate(__instance._addOfferButton, __instance._addOfferButton.transform.parent, false);
                 clone.name = "PreviousFilterButton";
                 clone.transform.SetAsFirstSibling();
+
+                // The add offer button holds a "your level" label, which only the original one gets updated or hidden
+                clone.transform.Find("SizeLabel/Label/YourLevel")?.gameObject.SetActive(false);
 
                 __state = clone.GetOrAddComponent<PreviousFilterButton>();
             }
