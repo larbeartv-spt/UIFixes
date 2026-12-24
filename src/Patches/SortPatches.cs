@@ -20,6 +20,8 @@ public static class SortPatches
 
     public class StackFirstPatch : ModulePatch
     {
+        private static bool SorterInstalled => BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins.ContainsKey("com.markosz.stashmanagementhelper");
+
         protected override MethodBase GetTargetMethod()
         {
             return AccessTools.Method(typeof(GridSortPanel), nameof(GridSortPanel.Sort));
@@ -30,7 +32,8 @@ public static class SortPatches
         [PatchPrefix]
         public static bool Prefix(GridSortPanel __instance)
         {
-            if (!Settings.StackBeforeSort.Value)
+            // Stash Management Helper hooks the same button and merges stacks itself. Both at once would move the same items twice.
+            if (!Settings.StackBeforeSort.Value || SorterInstalled)
             {
                 return true;
             }
