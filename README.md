@@ -35,7 +35,7 @@ _Tarkov is full of annoyances, but we can fix them! Sometimes._
 
 ## Installation
 
-Requires SPT 5.0. Extract `Tyfon.UIFixes.zip` into your SPT folder. It contains:
+Requires SPT 5.0. Extract the zip from Releases into your SPT folder. It contains:
 
 - `BepInEx/plugins/Tyfon.UIFixes/` - the client mod
 - `SPT_Runtime/user/mods/Tyfon.UIFixes.Server/` - the server mod
